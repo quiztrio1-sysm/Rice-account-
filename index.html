@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیستم حسابداری برنج فروشی</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'B Nazanin', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1f3a 0%, #2d3561 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            color: #1a1f3a;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            background: white;
+            border: 2px solid #d4af37;
+            color: #1a1f3a;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .tab-button.active {
+            background: #d4af37;
+            color: white;
+        }
+
+        .tab-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #1a1f3a;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        button {
+            background: #d4af37;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #c9a227;
+            transform: translateY(-2px);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #1a1f3a;
+            color: white;
+            padding: 12px;
+            text-align: right;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #1a1f3a 0%, #2d3561 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .success {
+            color: #1b4d2e;
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            color: #8b0000;
+            background: #ffebee;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .button-group button {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .delete-btn {
+            background: #8b0000;
+        }
+
+        .delete-btn:hover {
+            background: #660000;
+        }
+
+        .edit-btn {
+            background: #2196F3;
+        }
+
+        .edit-btn:hover {
+            background: #0b7dda;
+        }
+
+        .print-btn {
+            background: #4CAF50;
+        }
+
+        .print-btn:hover {
+            background: #45a049;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                width: 100%;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .tabs, button, .button-group {
+                display: none;
+            }
+        }
+
+        .invoice-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 20px;
+        }
+
+        .invoice-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a1f3a;
+            margin-bottom: 5px;
+        }
+
+        .invoice-company {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .invoice-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .detail-section {
+            font-size: 13px;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #1a1f3a;
+            margin-bottom: 5px;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .invoice-table th {
+            background: #1a1f3a;
+            color: white;
+            padding: 10px;
+            text-align: right;
+            font-size: 12px;
+        }
+
+        .invoice-table td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 12px;
+        }
+
+        .invoice-total {
+            text-align: left;
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a1f3a;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #d4af37;
+        }
+
+        .offline-indicator {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .offline {
+            background: #ffebee;
+            color: #8b0000;
+        }
+
+        .online {
+            background: #e8f5e9;
+            color: #1b4d2e;
+        }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div id="offlineIndicator" class="offline-indicator online">
+        🟢 آنلاین
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>🏢 سیستم حسابداری برنج فروشی</h1>
+            <p>سیستم مدیریت فاکتور و فروش - قابل دسترسی از هر جا</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('dashboard')">📊 داشبورد</button>
+            <button class="tab-button" onclick="showTab('settings')">⚙️ تنظیمات</button>
+            <button class="tab-button" onclick="showTab('customers')">👥 مشتریان</button>
+            <button class="tab-button" onclick="showTab('invoice')">🖨️ فاکتور</button>
+            <button class="tab-button" onclick="showTab('sales')">📊 فروش</button>
+            <button class="tab-button" onclick="showTab('inventory')">📦 موجودی</button>
+            <button class="tab-button" onclick="showTab('checks')">⏰ چک‌ها</button>
+        </div>
+
+        <!-- داشبورد -->
+        <div id="dashboard" class="tab-content active">
+            <h2>📊 داشبورد تحلیلی</h2>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number" id="totalSales">0</div>
+                    <div class="stat-label">جمع فروش (تومان)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="totalInvoices">0</div>
+                    <div class="stat-label">تعداد فاکتور</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="totalCustomers">0</div>
+                    <div class="stat-label">تعداد مشتریان</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="totalCredit">0</div>
+                    <div class="stat-label">جمع نسیه (تومان)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- تنظیمات -->
+        <div id="settings" class="tab-content">
+            <h2>⚙️ تنظیمات سیستم</h2>
+            <div class="form-group">
+                <label>نام شرکت</label>
+                <input type="text" id="companyName" placeholder="نام شرکت رو بنویس">
+            </div>
+            <div class="form-group">
+                <label>شماره تلفن</label>
+                <input type="text" id="companyPhone" placeholder="شماره تلفن">
+            </div>
+            <div class="form-group">
+                <label>آدرس کامل</label>
+                <textarea id="companyAddress" placeholder="آدرس کامل" rows="3"></textarea>
+            </div>
+            <h3 style="margin-top: 20px;">محصولات</h3>
+            <div class="form-group">
+                <label>محصول ۱ - نام</label>
+                <input type="text" id="product1Name" value="برنج دوکشت مخصوص">
+            </div>
+            <div class="form-group">
+                <label>محصول ۱ - قیمت (تومان/کیلو)</label>
+                <input type="number" id="product1Price" placeholder="45000">
+            </div>
+            <div class="form-group">
+                <label>محصول ۲ - نام</label>
+                <input type="text" id="product2Name" value="برنج طارم محلی">
+            </div>
+            <div class="form-group">
+                <label>محصول ۲ - قیمت (تومان/کیلو)</label>
+                <input type="number" id="product2Price" placeholder="38000">
+            </div>
+            <button onclick="saveSettings()">💾 تنظیمات رو ذخیره کن</button>
+        </div>
+
+        <!-- مشتریان -->
+        <div id="customers" class="tab-content">
+            <h2>👥 مشتریان</h2>
+            <button onclick="showAddCustomer()" style="margin-bottom: 15px;">➕ مشتری جدید</button>
+            
+            <div id="addCustomerForm" style="display: none; background: #f5f5f5; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+                <div class="form-group">
+                    <label>نام مشتری</label>
+                    <input type="text" id="newCustomerName" placeholder="نام مشتری">
+                </div>
+                <div class="form-group">
+                    <label>شماره تماس</label>
+                    <input type="text" id="newCustomerPhone" placeholder="شماره تماس">
+                </div>
+                <div class="form-group">
+                    <label>آدرس</label>
+                    <input type="text" id="newCustomerAddress" placeholder="آدرس">
+                </div>
+                <div class="form-group">
+                    <label>شناسهٔ ملی</label>
+                    <input type="text" id="newCustomerNational" placeholder="شناسهٔ ملی">
+                </div>
+                <div class="button-group">
+                    <button onclick="addCustomer()">✅ اضافه کن</button>
+                    <button onclick="hideAddCustomer()" style="background: #999;">✖️ منسوخ</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="customersTable">
+                    <thead>
+                        <tr>
+                            <th>ردیف</th>
+                            <th>نام مشتری</th>
+                            <th>تماس</th>
+                            <th>آدرس</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- فاکتور -->
+        <div id="invoice" class="tab-content">
+            <h2>🖨️ فاکتور جدید</h2>
+            <div id="invoicePreview" class="invoice-container" style="display: none;"></div>
+            
+            <div class="form-group">
+                <label>انتخاب مشتری</label>
+                <select id="invoiceCustomer">
+                    <option value="">-- مشتری رو انتخاب کن --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>وضعیت پرداخت</label>
+                <select id="invoiceStatus">
+                    <option value="نسیه">نسیه</option>
+                    <option value="پرداخت شده">پرداخت شده</option>
+                    <option value="پرداخت جزئی">پرداخت جزئی</option>
+                </select>
+            </div>
+
+            <h3>محصولات</h3>
+            <div id="invoiceItems"></div>
+
+            <button onclick="addInvoiceItem()" style="margin-bottom: 15px;">➕ محصول اضافه کن</button>
+
+            <div style="background: #f5f5f5; padding: 15px; border-radius: 5px; margin-top: 15px;">
+                <h3>جمع نهایی</h3>
+                <h2 id="invoiceTotal" style="color: #d4af37; margin-top: 10px;">0 تومان</h2>
+            </div>
+
+            <div class="button-group" style="margin-top: 20px;">
+                <button class="print-btn" onclick="printInvoice()">🖨️ چاپ</button>
+                <button onclick="saveInvoice()">💾 ثبت فروش</button>
+                <button class="delete-btn" onclick="clearInvoice()">🗑️ صاف کن</button>
+            </div>
+        </div>
+
+        <!-- فروش -->
+        <div id="sales" class="tab-content">
+            <h2>📊 ثبت فروش</h2>
+            <div class="table-container">
+                <table id="salesTable">
+                    <thead>
+                        <tr>
+                            <th>ردیف</th>
+                            <th>تاریخ</th>
+                            <th>شماره</th>
+                            <th>مشتری</th>
+                            <th>محصول</th>
+                            <th>مقدار</th>
+                            <th>جمع</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- موجودی -->
+        <div id="inventory" class="tab-content">
+            <h2>📦 موجودی انبار</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>محصول</th>
+                            <th>موجودی اولیه (کیلو)</th>
+                            <th>فروش شده (کیلو)</th>
+                            <th>موجودی فعلی (کیلو)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- چک‌ها -->
+        <div id="checks" class="tab-content">
+            <h2>⏰ یادآور چک‌ها</h2>
+            <button onclick="showAddCheck()" style="margin-bottom: 15px;">➕ چک جدید</button>
+            
+            <div id="addCheckForm" style="display: none; background: #f5f5f5; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+                <div class="form-group">
+                    <label>نام مشتری</label>
+                    <input type="text" id="newCheckCustomer" placeholder="نام مشتری">
+                </div>
+                <div class="form-group">
+                    <label>مبلغ چک (تومان)</label>
+                    <input type="number" id="newCheckAmount" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>تاریخ سررسید</label>
+                    <input type="date" id="newCheckDate">
+                </div>
+                <div class="form-group">
+                    <label>شماره چک</label>
+                    <input type="text" id="newCheckNumber" placeholder="شماره چک">
+                </div>
+                <div class="form-group">
+                    <label>وضعیت</label>
+                    <select id="newCheckStatus">
+                        <option value="منتظر">منتظر</option>
+                        <option value="دریافت شده">دریافت شده</option>
+                        <option value="برگشتی">برگشتی</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button onclick="addCheck()">✅ اضافه کن</button>
+                    <button onclick="hideAddCheck()" style="background: #999;">✖️ منسوخ</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="checksTable">
+                    <thead>
+                        <tr>
+                            <th>نام مشتری</th>
+                            <th>مبلغ</th>
+                            <th>تاریخ سررسید</th>
+                            <th>شماره</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // ذخیره سازی محلی (Local Storage)
+        // =========================================================================
+
+        const supabaseUrl='https://gmqasvflvnktmiifzhbg.supabase.co';
+const supabaseKey='sb_publishable_0gWzYc04nBKVqQa_Og6ktA__WU6Mo5s';
+const supabaseClient=supabase.createClient(supabaseUrl,supabaseKey);
+
+const DB={
+ saveSettings:(data)=>localStorage.setItem('settings',JSON.stringify(data)),
+ getSettings:()=>JSON.parse(localStorage.getItem('settings')||'{}'),
+ async saveCustomers(data){ await supabaseClient.from('customers').upsert(data)},
+ async getCustomers(){let {data}=await supabaseClient.from('customers').select('*'); return data||[]},
+ async saveSales(data){ await supabaseClient.from('sales').upsert(data)},
+ async getSales(){let {data}=await supabaseClient.from('sales').select('*'); return data||[]},
+ async saveChecks(data){ await supabaseClient.from('checks').upsert(data)},
+ async getChecks(){let {data}=await supabaseClient.from('checks').select('*'); return data||[]}
+};
+
+
+        // =========================================================================
+        // تغییر برگه‌ها
+        // =========================================================================
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (tabName === 'dashboard') updateDashboard();
+            if (tabName === 'sales') loadSales();
+            if (tabName === 'inventory') loadInventory();
+            if (tabName === 'checks') loadChecks();
+            if (tabName === 'customers') loadCustomers();
+        }
+
+        // =========================================================================
+        // تنظیمات
+        // =========================================================================
+
+        function saveSettings() {
+            const settings = {
+                companyName: document.getElementById('companyName').value,
+                companyPhone: document.getElementById('companyPhone').value,
+                companyAddress: document.getElementById('companyAddress').value,
+                product1Name: document.getElementById('product1Name').value,
+                product1Price: parseFloat(document.getElementById('product1Price').value) || 0,
+                product2Name: document.getElementById('product2Name').value,
+                product2Price: parseFloat(document.getElementById('product2Price').value) || 0,
+            };
+            
+            DB.saveSettings(settings);
+            alert('✅ تنظیمات ذخیره شد!');
+            updateInvoiceForm();
+        }
+
+        window.addEventListener('load', () => {
+            const settings = DB.getSettings();
+            document.getElementById('companyName').value = settings.companyName || '';
+            document.getElementById('companyPhone').value = settings.companyPhone || '';
+            document.getElementById('companyAddress').value = settings.companyAddress || '';
+            document.getElementById('product1Name').value = settings.product1Name || 'برنج دوکشت مخصوص';
+            document.getElementById('product1Price').value = settings.product1Price || '';
+            document.getElementById('product2Name').value = settings.product2Name || 'برنج طارم محلی';
+            document.getElementById('product2Price').value = settings.product2Price || '';
+            
+            updateInvoiceForm();
+            updateDashboard();
+        });
+
+        // =========================================================================
+        // مشتریان
+        // =========================================================================
+
+        function showAddCustomer() {
+            document.getElementById('addCustomerForm').style.display = 'block';
+        }
+
+        function hideAddCustomer() {
+            document.getElementById('addCustomerForm').style.display = 'none';
+        }
+
+        async function addCustomer() {
+            const customers = await DB.getCustomers();
+            const newCustomer = {
+                id: Date.now(),
+                name: document.getElementById('newCustomerName').value,
+                phone: document.getElementById('newCustomerPhone').value,
+                address: document.getElementById('newCustomerAddress').value,
+                national: document.getElementById('newCustomerNational').value,
+                date: new Date().toLocaleDateString('fa-IR')
+            };
+            
+            if (!newCustomer.name) {
+                alert('⚠️ نام مشتری رو بنویس!');
+                return;
+            }
+            
+            customers.push(newCustomer);
+            await DB.saveCustomers(customers);
+            
+            document.getElementById('newCustomerName').value = '';
+            document.getElementById('newCustomerPhone').value = '';
+            document.getElementById('newCustomerAddress').value = '';
+            document.getElementById('newCustomerNational').value = '';
+            
+            hideAddCustomer();
+            loadCustomers();
+            updateInvoiceCustomers();
+            alert('✅ مشتری اضافه شد!');
+        }
+
+        async function loadCustomers() {
+            const customers = await DB.getCustomers();
+            const tbody = document.querySelector('#customersTable tbody');
+            tbody.innerHTML = '';
+            
+            customers.forEach((customer, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${customer.name}</td>
+                    <td>${customer.phone}</td>
+                    <td>${customer.address}</td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteCustomer(${customer.id})" style="width: 100%; padding: 5px;">حذف</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function deleteCustomer(id) {
+            if (confirm('⚠️ آیا مطمئن هستی؟')) {
+                let customers = await DB.getCustomers();
+                customers = customers.filter(c => c.id !== id);
+                await DB.saveCustomers(customers);
+                loadCustomers();
+                updateInvoiceCustomers();
+            }
+        }
+
+        async function updateInvoiceCustomers() {
+            const customers = await DB.getCustomers();
+            const select = document.getElementById('invoiceCustomer');
+            const currentValue = select.value;
+            
+            select.innerHTML = '<option value="">-- مشتری رو انتخاب کن --</option>';
+            customers.forEach(customer => {
+                const option = document.createElement('option');
+                option.value = customer.name;
+                option.textContent = customer.name;
+                select.appendChild(option);
+            });
+            
+            select.value = currentValue;
+        }
+
+        // =========================================================================
+        // فاکتور
+        // =========================================================================
+
+        function updateInvoiceForm() {
+            const settings = DB.getSettings();
+            const container = document.getElementById('invoiceItems');
+            container.innerHTML = `
+                <div class="grid" style="margin-bottom: 15px;">
+                    <div class="form-group">
+                        <label>${settings.product1Name || 'محصول ۱'} (کیلو)</label>
+                        <input type="number" id="item1Qty" placeholder="مقدار" onchange="calculateTotal()">
+                    </div>
+                    <div class="form-group">
+                        <label>${settings.product2Name || 'محصول ۲'} (کیلو)</label>
+                        <input type="number" id="item2Qty" placeholder="مقدار" onchange="calculateTotal()">
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateTotal() {
+            const settings = DB.getSettings();
+            const qty1 = parseFloat(document.getElementById('item1Qty').value) || 0;
+            const qty2 = parseFloat(document.getElementById('item2Qty').value) || 0;
+            
+            const total = (qty1 * settings.product1Price) + (qty2 * settings.product2Price);
+            document.getElementById('invoiceTotal').textContent = total.toLocaleString('fa-IR') + ' تومان';
+        }
+
+        function addInvoiceItem() {
+            calculateTotal();
+        }
+
+        async function saveInvoice() {
+            const settings = DB.getSettings();
+            const customer = document.getElementById('invoiceCustomer').value;
+            const status = document.getElementById('invoiceStatus').value;
+            const qty1 = parseFloat(document.getElementById('item1Qty').value) || 0;
+            const qty2 = parseFloat(document.getElementById('item2Qty').value) || 0;
+            
+            if (!customer) {
+                alert('⚠️ مشتری رو انتخاب کن!');
+                return;
+            }
+            
+            if (qty1 === 0 && qty2 === 0) {
+                alert('⚠️ حد اقل یک محصول رو وارد کن!');
+                return;
+            }
+            
+            let sales = await DB.getSales();
+            const invoiceNum = sales.length + 1;
+            
+            if (qty1 > 0) {
+                sales.push({
+                    id: Date.now(),
+                    date: new Date().toLocaleDateString('fa-IR'),
+                    invoiceNum: invoiceNum,
+                    customer: customer,
+                    product: settings.product1Name,
+                    quantity: qty1,
+                    unitPrice: settings.product1Price,
+                    total: qty1 * settings.product1Price,
+                    status: status
+                });
+            }
+            
+            if (qty2 > 0) {
+                sales.push({
+                    id: Date.now() + 1,
+                    date: new Date().toLocaleDateString('fa-IR'),
+                    invoiceNum: invoiceNum,
+                    customer: customer,
+                    product: settings.product2Name,
+                    quantity: qty2,
+                    unitPrice: settings.product2Price,
+                    total: qty2 * settings.product2Price,
+                    status: status
+                });
+            }
+            
+            await DB.saveSales(sales);
+            clearInvoice();
+            alert('✅ فاکتور ثبت شد!');
+            updateDashboard();
+        }
+
+        function clearInvoice() {
+            document.getElementById('invoiceCustomer').value = '';
+            document.getElementById('invoiceStatus').value = 'نسیه';
+            document.getElementById('item1Qty').value = '';
+            document.getElementById('item2Qty').value = '';
+            document.getElementById('invoiceTotal').textContent = '0 تومان';
+        }
+
+        function printInvoice() {
+            const settings = DB.getSettings();
+            const customer = document.getElementById('invoiceCustomer').value;
+            const qty1 = parseFloat(document.getElementById('item1Qty').value) || 0;
+            const qty2 = parseFloat(document.getElementById('item2Qty').value) || 0;
+            
+            if (!customer || (qty1 === 0 && qty2 === 0)) {
+                alert('⚠️ ابتدا فاکتور را درست کامل کن!');
+                return;
+            }
+            
+            let total = 0;
+            let html = `
+                <div class="invoice-header">
+                    <div class="invoice-title">فاکتور فروش</div>
+                    <div class="invoice-company">${settings.companyName}</div>
+                </div>
+                <div class="invoice-details">
+                    <div class="detail-section">
+                        <div class="detail-label">تاریخ: ${new Date().toLocaleDateString('fa-IR')}</div>
+                        <div class="detail-label">مشتری: ${customer}</div>
+                    </div>
+                </div>
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>ردیف</th>
+                            <th>محصول</th>
+                            <th>مقدار</th>
+                            <th>قیمت واحد</th>
+                            <th>جمع</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            let rowNum = 1;
+            if (qty1 > 0) {
+                const subtotal1 = qty1 * settings.product1Price;
+                total += subtotal1;
+                html += `
+                    <tr>
+                        <td>${rowNum++}</td>
+                        <td>${settings.product1Name}</td>
+                        <td>${qty1}</td>
+                        <td>${settings.product1Price.toLocaleString('fa-IR')}</td>
+                        <td>${subtotal1.toLocaleString('fa-IR')}</td>
+                    </tr>
+                `;
+            }
+            
+            if (qty2 > 0) {
+                const subtotal2 = qty2 * settings.product2Price;
+                total += subtotal2;
+                html += `
+                    <tr>
+                        <td>${rowNum++}</td>
+                        <td>${settings.product2Name}</td>
+                        <td>${qty2}</td>
+                        <td>${settings.product2Price.toLocaleString('fa-IR')}</td>
+                        <td>${subtotal2.toLocaleString('fa-IR')}</td>
+                    </tr>
+                `;
+            }
+            
+            html += `
+                    </tbody>
+                </table>
+                <div class="invoice-total">
+                    جمع نهایی: ${total.toLocaleString('fa-IR')} تومان
+                </div>
+            `;
+            
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write('<html><head><style>');
+            printWindow.document.write(document.querySelector('style').textContent);
+            printWindow.document.write('</style></head><body><div class="invoice-container">');
+            printWindow.document.write(html);
+            printWindow.document.write('</div></body></html>');
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // =========================================================================
+        // فروش
+        // =========================================================================
+
+        async function loadSales() {
+            const sales = await DB.getSales();
+            const tbody = document.querySelector('#salesTable tbody');
+            tbody.innerHTML = '';
+            
+            sales.forEach((sale, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${sale.date}</td>
+                    <td>${sale.invoiceNum}</td>
+                    <td>${sale.customer}</td>
+                    <td>${sale.product}</td>
+                    <td>${sale.quantity}</td>
+                    <td>${sale.total.toLocaleString('fa-IR')}</td>
+                    <td>${sale.status}</td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteSale(${sale.id})" style="width: 100%; padding: 5px;">حذف</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function deleteSale(id) {
+            if (confirm('⚠️ آیا مطمئن هستی؟')) {
+                let sales = await DB.getSales();
+                sales = sales.filter(s => s.id !== id);
+                await DB.saveSales(sales);
+                loadSales();
+                updateDashboard();
+            }
+        }
+
+        // =========================================================================
+        // موجودی
+        // =========================================================================
+
+        async function loadInventory() {
+            const settings = DB.getSettings();
+            const sales = await DB.getSales();
+            
+            const qty1Sold = sales.filter(s => s.product === settings.product1Name)
+                .reduce((sum, s) => sum + s.quantity, 0);
+            const qty2Sold = sales.filter(s => s.product === settings.product2Name)
+                .reduce((sum, s) => sum + s.quantity, 0);
+            
+            const tbody = document.querySelector('#inventoryTable');
+            tbody.innerHTML = `
+                <tr>
+                    <td>${settings.product1Name}</td>
+                    <td>-</td>
+                    <td>${qty1Sold}</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>${settings.product2Name}</td>
+                    <td>-</td>
+                    <td>${qty2Sold}</td>
+                    <td>-</td>
+                </tr>
+            `;
+        }
+
+        // =========================================================================
+        // چک‌ها
+        // =========================================================================
+
+        function showAddCheck() {
+            document.getElementById('addCheckForm').style.display = 'block';
+        }
+
+        function hideAddCheck() {
+            document.getElementById('addCheckForm').style.display = 'none';
+        }
+
+        async function addCheck() {
+            const checks = await DB.getChecks();
+            const newCheck = {
+                id: Date.now(),
+                customer: document.getElementById('newCheckCustomer').value,
+                amount: parseFloat(document.getElementById('newCheckAmount').value) || 0,
+                date: document.getElementById('newCheckDate').value,
+                number: document.getElementById('newCheckNumber').value,
+                status: document.getElementById('newCheckStatus').value
+            };
+            
+            if (!newCheck.customer || !newCheck.amount || !newCheck.date || !newCheck.number) {
+                alert('⚠️ تمام اطلاعات رو بنویس!');
+                return;
+            }
+            
+            checks.push(newCheck);
+            await DB.saveChecks(checks);
+            
+            document.getElementById('newCheckCustomer').value = '';
+            document.getElementById('newCheckAmount').value = '';
+            document.getElementById('newCheckDate').value = '';
+            document.getElementById('newCheckNumber').value = '';
+            
+            hideAddCheck();
+            loadChecks();
+            alert('✅ چک اضافه شد!');
+        }
+
+        async function loadChecks() {
+            const checks = await DB.getChecks();
+            const tbody = document.querySelector('#checksTable tbody');
+            tbody.innerHTML = '';
+            
+            checks.forEach((check) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${check.customer}</td>
+                    <td>${check.amount.toLocaleString('fa-IR')}</td>
+                    <td>${check.date}</td>
+                    <td>${check.number}</td>
+                    <td>${check.status}</td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteCheck(${check.id})" style="width: 100%; padding: 5px;">حذف</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function deleteCheck(id) {
+            if (confirm('⚠️ آیا مطمئن هستی؟')) {
+                let checks = await DB.getChecks();
+                checks = checks.filter(c => c.id !== id);
+                await DB.saveChecks(checks);
+                loadChecks();
+            }
+        }
+
+        // =========================================================================
+        // داشبورد
+        // =========================================================================
+
+        async function updateDashboard() {
+            const sales = await DB.getSales();
+            const customers = new Set(sales.map(s => s.customer)).size;
+            const totalSales = sales.reduce((sum, s) => sum + s.total, 0);
+            const totalCredit = sales.filter(s => s.status === 'نسیه')
+                .reduce((sum, s) => sum + s.total, 0);
+            
+            document.getElementById('totalSales').textContent = totalSales.toLocaleString('fa-IR');
+            document.getElementById('totalInvoices').textContent = new Set(sales.map(s => s.invoiceNum)).size;
+            document.getElementById('totalCustomers').textContent = customers;
+            document.getElementById('totalCredit').textContent = totalCredit.toLocaleString('fa-IR');
+        }
+
+        // =========================================================================
+        // Offline / Online
+        // =========================================================================
+
+        window.addEventListener('online', () => {
+            document.getElementById('offlineIndicator').className = 'offline-indicator online';
+            document.getElementById('offlineIndicator').textContent = '🟢 آنلاین';
+        });
+
+        window.addEventListener('offline', () => {
+            document.getElementById('offlineIndicator').className = 'offline-indicator offline';
+            document.getElementById('offlineIndicator').textContent = '🔴 آفلاین';
+        });
+
+        // Service Worker برای Offline
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:application/javascript,' + encodeURIComponent(`
+                self.addEventListener('install', e => self.skipWaiting());
+                self.addEventListener('activate', e => e.waitUntil(clients.claim()));
+                self.addEventListener('fetch', e => {
+                    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+                });
+            `)).catch(() => {});
+        }
+    </script>
+</body>
+</html>
